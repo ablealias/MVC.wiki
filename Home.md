@@ -53,4 +53,9 @@ public ActionResult Create(Customer customer)
 	return RedirectToAction(“Index”);
 }
 ```` 
-
+[HttpGet]
+public ActionResult Create()
+{
+	return View();
+}
+````
