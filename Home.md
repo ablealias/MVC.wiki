@@ -51,6 +51,6 @@ public ActionResult Create(Customer customer)
 	Db.Customers.Add(cusotmer);
 	Db.SaveChanges();
 	return RedirectToAction(“Index”);
-}````
- 
+}
+```` 
 
