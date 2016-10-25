@@ -52,10 +52,9 @@ public ActionResult Create(Customer customer)
 	Db.SaveChanges();
 	return RedirectToAction(“Index”);
 }
-```` 
+
 [HttpGet]
 public ActionResult Create()
 {
 	return View();
 }
-````
