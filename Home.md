@@ -60,10 +60,10 @@ public ActionResult Create()
 }
 ````
 ## Advantages of MVC
-**Separation of concerns (SoC)** the organization of code within MVC is very clean, organized and granular, making it easier for a web application to scale in terms of functionality. 
-**Enables the full control over the rendered HTML.**
-**Enables Test Driven Development (TDD).**
-**Easy integration with JavaScript frameworks.**
-**Following the design of stateless nature of the web.**
-**No ViewState and PostBack events**
-**Meaningful URLs or SEO friendly URLs**
+* **Separation of concerns (SoC)** the organization of code within MVC is very clean, organized and granular, making it easier for a web application to scale in terms of functionality. 
+* **Enables the full control over the rendered HTML.**
+* **Enables Test Driven Development (TDD).**
+* **Easy integration with JavaScript frameworks.**
+* **Following the design of stateless nature of the web.**
+* **No ViewState and PostBack events**
+* **Meaningful URLs or SEO friendly URLs**
