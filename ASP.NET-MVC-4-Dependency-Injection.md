@@ -1,0 +1,1 @@
+In **Object Oriented Programming** paradigm, objects work together in a collaboration model where there are _contributors_ and _consumers_. Naturally, this communication model generates _**dependencies between objects and components**_, becoming difficult to manage when complexity increases.
