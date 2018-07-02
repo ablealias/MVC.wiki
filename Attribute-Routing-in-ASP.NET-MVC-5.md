@@ -13,6 +13,7 @@ public class RouteConfig
 ````
 <br>
 You can also combine attribute routing with convention-based routing.
+
 ````
 public static void RegisterRoutes(RouteCollection routes)
 {
@@ -27,7 +28,9 @@ public static void RegisterRoutes(RouteCollection routes)
     );
 }
 ````
+
 When the route definitions are co-located with the actions, within the same source file rather than being declared on an external configuration class, it can make it easier to reason about the mapping between URIs and actions. for example simple attribute:
+
 ````
 [Route(“{productId:int}/{productTitle}”)]
 public ActionResult Show(int productId) { … }
