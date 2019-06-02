@@ -13,6 +13,7 @@ This type deals with object creation and initialization. This pattern gives the 
 ### Factory Method Pattern
 Define an interface for creating an object, but let subclasses decide which class to instantiate. This lets a class defer instantiation to subclasses. So, what is that means? Allow programmers to request objects and have the correct type created behind the scene and returned. Factory Method design pattern defines a separate operation (_factory method_) for creating an object. In other words, create an object by calling a _factory method_. Factory Method pattern basically work as shown below,
 ![](https://github.com/ablealias/MVC/blob/master/factory%20method%20implementation%20-%20uml%20class%20diagram.gif)
+
 Let's see some sample code, this code would show how to implement a factory method pattern. This demo code returns credit card account balance for two different credit union objects depends on the credit card number we passed. So, I have two credit union objects, for example, Citi Bank and National Bank objects. So, we need a factory method to create an object depends on the credit card number we passed. 
 
 The first thing, we need to create a contract (an abstract class) for Credit Accounts, so go ahead and create,
@@ -77,10 +78,135 @@ var citiCredit = factory.GetCreditAccount("CITI-1235-567");
 var nationalCredit = factory.GetCreditAccount("NATIONAL-1235-567");
 Console.WriteLine($"Citi Credit Balance is ${citiCredit.Balance} \n National Credit Balance is ${nationalCredit.Balance}";
 ````
+### Abstract Factory Pattern
+Providing an interface for creating families of related or dependent objects without specifying their concrete classes. 
+That means, it's like the factory method pattern, but everything is encapsulated, it's a higher level of abstraction. Ultimately a factory for other factories. 
+
+Let's look at the UML diagram for the Abstract Factory pattern 
+![](https://github.com/ablealias/MVC/blob/master/abstract-factory-pattern.png)
+
+Now let's see a demo, in this demo I have two types of object 1. _LoanAccount_ 2. _SavingsAccount_, let's do the code.
+````
+// AbstractProductA & AbstractProductB in the UML diagram
+public interface ILoanAccount 
+{
+}
+public interface ISavingsAccount
+{ 
+}
+````  
+Now we have declared the interfaces for LoanAccount and SavingsAccount type. Now we need to define an Abstract Factory class with the operations that return the abstract types. Let's do the code,
+````
+// AbstractFactory in the UML diagram
+public abstract class ICreditUnionFactory
+{
+    public abstract ILoanAccount CreateLoanAccount();
+    public abstract ISavingsAccount CreateSavingsAccount();
+}
+````
+Next, we need to create the **Concrete** classes for _Loan Account_ and _Savings Account_ that implements the _ILoanAccount _and _ISavingsAccount_. so, let's create the code,
+````
+// ProductA1 in the UML diagram
+public class CitiLoanAccount : ILoanAccount
+{
+    public CitiLoanAccount()
+    {
+        Console.WriteLine("Return from Citi Loan Account");
+    }
+}
+
+// ProductA2 in the UML diagram
+public class CitiSavingsAccount : ISavingsAccount
+{
+    public CitiSavingsAccount ()
+    {
+        Console.WriteLine("Return from Citi Savings Account");
+    }
+}
+
+// ProductB1 in the UML diagram
+public class NationalLoanAccount : ILoanAccount
+{
+    public NationalLoanAccount()
+    {
+        Console.WriteLine("Return from National Loan Account");
+    }
+}
+
+// ProductB2 in the UML diagram
+public class NationalSavingsAccount : ISavingsAccount
+{
+    public NationalSavingsAccount ()
+    {
+        Console.WriteLine("Return from National Savings Account");
+    }
+}
+````
+Now, the big thing is to create the **Concrete** classes for Abstract Factory class, so let's do that,
+````
+// ConcreteFactory1 in UML diagram
+public class CitiCreditUnionFactory : ICreditUnionFactory
+{
+	public override ILoanAccount CreateLoanAccount()
+	{
+		CitiLoanAccount obj = new CitiLoanAccount();
+		return obj;
+	}
+
+	public override ISavingsAccount CreateSavingsAccount()
+	{
+		CitiSavingsAccount obj = new CitiSavingsAccount();
+		return obj;
+	}
+}
+// ConcreteFactory2 in UML diagram
+public class NationalCreditUnionFactory : ICreditUnionFactory
+{
+	public override ILoanAccount CreateLoanAccount()
+	{
+		CitiLoanAccount obj = new CitiLoanAccount();
+		return obj;
+	}
+
+	public override ISavingsAccount CreateSavingsAccount()
+	{
+		CitiSavingsAccount obj = new CitiSavingsAccount();
+		return obj;
+	}
+}
+````
+Now, we need to implement a provider static class called _CreditUnionFactoryProvider_ which will return _ICreditUnionFactory_ type depends on the client passing account number. So, create the provider class,
+````
+public class CreditUnionFactoryProvider
+{
+	public static ICreditUnionFactory GetCreditUnionFactory(string accntNo)
+	{
+		if (accntNo.Contains("CITY"))
+		{
+		    return new CitiCreditUnionFactory();
+		}
+		else if (accntNo.Contains("NATIONAL"))
+		{
+		    return new NationalCreditUnionFactory();
+		}
+		else
+		   return null;
+	}
+  
+}
+````  
+Finally, we have to instantiate the object in the client depends on the user input, let's do that next,
+````
+static void Main(string[] args)
+{
+	ICreditUnionFactory abstractFactory = CreditUnionFactoryProvider.GetCreditUnionFactory("NATIONAL-12345 567");
+	ILoanAccount Loan =  abstractFactory.CreateLoanAccount();
+	Console.ReadLine();
+}
+````
 # Structural
 This type deals with Class and Object composition. This pattern focuses on decoupling interface and implementation of classes and its objects.
 
 # Behavioural
 This type deals with communication between classes and objects, that is how objects communicate with each other.
-
 
