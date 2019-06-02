@@ -204,6 +204,13 @@ static void Main(string[] args)
 	Console.ReadLine();
 }
 ````
+## Difference between Abstract Factory and Factory Method design patterns are as follows:
+* **Factory Method** is used to create only one product but Abstract Factory is about creating families of related or dependent products.
+* **Factory Method** pattern exposes a method to the client for creating the object whereas in case of **Abstract Factory** they expose a family of related objects which may consist of these Factory methods.
+* **Factory Method** pattern hides the construction of single object whereas **Abstract factory** method hides the construction of a family of related objects. **Abstract factories** are usually implemented using (a set of) factory methods.
+* **Abstract Factory** pattern uses composition to delegate the responsibility of creating an object to another class while the **Factory Method** pattern uses inheritance and relies on the derived class or subclass to create an object.
+* The idea behind the **Factory Method** pattern is that it allows for the case where a client doesn't know what concrete classes it will be required to create at runtime, but just wants to get a class that will do the job, while **Abstract Factory** pattern is best utilised when your system has to create multiple families of products or you want to provide a library of products without exposing the implementation details.
+
 # Structural
 This type deals with Class and Object composition. This pattern focuses on decoupling interface and implementation of classes and its objects.
 
